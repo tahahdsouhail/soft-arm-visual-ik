@@ -5,6 +5,9 @@
 Can a single image tell a controller where the tip of a soft arm should go? In this reduced six-input model, **two tips 90 mm apart produce exactly the same top-view image**. The saved reference library makes it possible to trace that ambiguity from the arm geometry to the controller input.
 
 [Arm model](matlab/arm_static_forward_step2_tuned.m) · [Reference library](matlab/step3_reference_library/reference_shape_table.csv) · [CNN training](matlab/train_visual_ik_cnn_step6.m) · [Closed-loop experiment](matlab/run_closed_loop_experiment_step8.m)
+## What is a soft continuum arm ?
+<img width="1190" height="432" alt="1" src="https://github.com/user-attachments/assets/d6758b3b-4297-441b-848c-a8fabfdefc37" />
+<img width="807" height="220" alt="2" src="https://github.com/user-attachments/assets/03ed8f85-27fa-4f86-86e9-86d47dc9a75c" />
 
 ## What the camera sees
 

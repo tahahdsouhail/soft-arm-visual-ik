@@ -7,8 +7,11 @@ Can a single image tell a controller where the tip of a soft arm should go? In t
 [Arm model](matlab/arm_static_forward_step2_tuned.m) · [Reference library](matlab/step3_reference_library/reference_shape_table.csv) · [CNN training](matlab/train_visual_ik_cnn_step6.m) · [Closed-loop experiment](matlab/run_closed_loop_experiment_step8.m)
 ## What is a soft continuum arm ?
 <img width="1190" height="432" alt="1" src="https://github.com/user-attachments/assets/d6758b3b-4297-441b-848c-a8fabfdefc37" />
+*Convolutional-neural-network-based kinematic shape controller. The deep network provides the control actions that iteratively take the robot to the target
+shape given the current shape and control action (this image was taken from the original paper)
 <img width="807" height="220" alt="2" src="https://github.com/user-attachments/assets/03ed8f85-27fa-4f86-86e9-86d47dc9a75c" />
-
+*Examples of target (in red) and final resulting states (in cyan) using the proposed shape controller. Intersecting regions are shown in black. The images
+are taken directly from the convolutional network inputs of size 128 × 128 (this image was taken from the original paper).
 ## What the camera sees
 
 | ID 1 · Tip height 250 mm | ID 80 · Tip height 223 mm |

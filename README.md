@@ -2,16 +2,19 @@
 
 **Taha Souhail Haddaoui** · Soft robotics · MATLAB · Convolutional neural networks
 
-Can a single image tell a controller where the tip of a soft arm should go? In this reduced six-input model, **two tips 90 mm apart produce exactly the same top-view image**. The saved reference library makes it possible to trace that ambiguity from the arm geometry to the controller input.
+I built a MATLAB model of a two-section continuum arm, generated motion data and trained a convolutional network to predict **six force commands**. Each feedback step combines the target image, the current view of the arm and an encoding of the forces already applied. I tested the resulting controller in **65 recorded trials** covering convergence, image shifts and rotations, occlusion and changes in stiffness.
+
+A geometric ambiguity emerged from the reference library. **Two tips 90 mm apart produce exactly the same top-view image.** The saved network, reference poses and experiment logs let a reader trace this effect from the arm geometry to the controller input.
 
 [Arm model](matlab/arm_static_forward_step2_tuned.m) · [Reference library](matlab/step3_reference_library/reference_shape_table.csv) · [CNN training](matlab/train_visual_ik_cnn_step6.m) · [Closed-loop experiment](matlab/run_closed_loop_experiment_step8.m)
-## What is a soft continuum arm ?
-<img width="1190" height="432" alt="1" src="https://github.com/user-attachments/assets/d6758b3b-4297-441b-848c-a8fabfdefc37" />
+
+## Shape control in the reference paper
+<img width="1190" height="432" alt="Convolutional controller from the reference paper" src="https://github.com/user-attachments/assets/d6758b3b-4297-441b-848c-a8fabfdefc37" />
 
 *Convolutional-neural-network-based kinematic shape controller. The deep network provides the control actions that iteratively take the robot to the target
 shape given the current shape and control action (this image was taken from the original paper).*
 
-<img width="807" height="220" alt="2" src="https://github.com/user-attachments/assets/03ed8f85-27fa-4f86-86e9-86d47dc9a75c" />
+<img width="807" height="220" alt="Comparison of target and final shapes in the reference paper" src="https://github.com/user-attachments/assets/03ed8f85-27fa-4f86-86e9-86d47dc9a75c" />
 
 *Examples of target (in red) and final resulting states (in cyan) using the proposed shape controller. Intersecting regions are shown in black. The images
 are taken directly from the convolutional network inputs of size 128 × 128 (this image was taken from the original paper).*
